@@ -273,6 +273,97 @@
 //   );
 // };
 // export default Notifications;
+// import React, { useState } from "react";
+// import { motion } from "framer-motion";
+// import NotificationTemplateTable from "../components/notification-data/NotificationTemplateTable";
+// import NotificationInsights from "../components/notification-data/NotificationInsights";
+// import NotificationStatsData from "../components/notification-data/NotificationStats";
+// import NotificationCharts from "../components/notification-data/NotificationCharts";
+// import DateFilterBar from "../components/ui/DateFilterBar";
+// import Sidebar from "../components/ui/Sidebar";
+// import colors from "../constants/colors";
+// const filterMap = {
+//   Yesterday: "yesterday",
+//   "Before Yesterday": "day_before_yesterday",
+//   "Last 7 Days": "7d",
+//   "Last 30 Days": "30d",
+//   "This Month": "this_month",
+// };
+// const Notifications = () => {
+//   const [sidebarOpen, setSidebarOpen] = useState(false);
+//   const [filter, setFilter] = useState("yesterday");
+//   const [refreshKey, setRefreshKey] = useState(0);
+//   const [page, setPage] = useState(1);
+//   const [limit] = useState(10);
+//   const handleFilterChange = (value) => {
+//     const nextFilter = filterMap[value] || "yesterday";
+//     setFilter(nextFilter);
+//     setPage(1);
+//   };
+//   const handleRefresh = () => {
+//     setRefreshKey((prev) => prev + 1);
+//   };
+//   return (
+//     <div
+//       className="min-h-screen flex text-white overflow-hidden"
+//       style={{ background: colors.pageBg }}
+//     >
+//       <Sidebar
+//         isOpen={sidebarOpen}
+//         toggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+//       />
+//       <motion.main
+//         animate={{
+//           marginLeft: sidebarOpen ? 220 : 70,
+//           width: sidebarOpen
+//             ? "calc(100% - 220px)"
+//             : "calc(100% - 70px)",
+//         }}
+//         transition={{ duration: 0.4, type: "tween" }}
+//         className="p-6 overflow-y-auto scrollbar-hide"
+//       >
+//         <div className="space-y-4">
+//           <DateFilterBar
+//             onFilterChange={handleFilterChange}
+//             onRefresh={handleRefresh}
+//           />
+//           <NotificationStatsData
+//             filter={filter}
+//             refreshKey={refreshKey}
+//           />
+//            <NotificationCharts
+//             filter={filter}
+//             refreshKey={refreshKey}
+//           />
+//             <NotificationInsights
+//             filter={filter}
+//             refreshKey={refreshKey}
+//           />
+//           <NotificationTemplateTable
+//             filter={filter}
+//             refreshKey={refreshKey}
+//           />
+//           {/* <NotificationCharts
+//             filter={filter}
+//             refreshKey={refreshKey}
+//           />
+//           <NotificationMetricsCards
+//             filter={filter}
+//             refreshKey={refreshKey}
+//           />
+//           <NotificationTemplateTable
+//             page={page}
+//             limit={limit}
+//             filter={filter}
+//             refreshKey={refreshKey}
+//             onPageChange={setPage}
+//           /> */}
+//         </div>
+//       </motion.main>
+//     </div>
+//   );
+// };
+// export default Notifications;
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -285,26 +376,21 @@ import Sidebar from "../components/ui/Sidebar";
 import colors from "../constants/colors";
 
 
-const filterMap = {
-  Yesterday: "yesterday",
-  "Before Yesterday": "day_before_yesterday",
-  "Last 7 Days": "7d",
-  "Last 30 Days": "30d",
-  "This Month": "this_month",
-};
-
 const Notifications = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [filter, setFilter] = useState("yesterday");
+
+  // Filter object used directly as axios params
+  const [filter, setFilter] = useState({
+    range: "yesterday",
+  });
+
   const [refreshKey, setRefreshKey] = useState(0);
 
   const [page, setPage] = useState(1);
-  const [limit] = useState(10);
+  const [limit] = useState(20);
 
-  const handleFilterChange = (value) => {
-    const nextFilter = filterMap[value] || "yesterday";
-
-    setFilter(nextFilter);
+  const handleFilterChange = (filterData) => {
+    setFilter(filterData);
     setPage(1);
   };
 
@@ -325,11 +411,15 @@ const Notifications = () => {
       <motion.main
         animate={{
           marginLeft: sidebarOpen ? 220 : 70,
-          width: sidebarOpen
-            ? "calc(100% - 220px)"
-            : "calc(100% - 70px)",
+          width:
+            sidebarOpen
+              ? "calc(100% - 220px)"
+              : "calc(100% - 70px)",
         }}
-        transition={{ duration: 0.4, type: "tween" }}
+        transition={{
+          duration: 0.4,
+          type: "tween",
+        }}
         className="p-6 overflow-y-auto scrollbar-hide"
       >
         <div className="space-y-4">
@@ -342,27 +432,16 @@ const Notifications = () => {
             filter={filter}
             refreshKey={refreshKey}
           />
-           <NotificationCharts
-            filter={filter}
-            refreshKey={refreshKey}
-          />
-            <NotificationInsights
-            filter={filter}
-            refreshKey={refreshKey}
-          />
-          <NotificationTemplateTable
-            filter={filter}
-            refreshKey={refreshKey}
-          />
-          {/* <NotificationCharts
+
+          <NotificationCharts
             filter={filter}
             refreshKey={refreshKey}
           />
 
-          <NotificationMetricsCards
+          {/* <NotificationInsights
             filter={filter}
             refreshKey={refreshKey}
-          />
+          /> */}
 
           <NotificationTemplateTable
             page={page}
@@ -370,7 +449,7 @@ const Notifications = () => {
             filter={filter}
             refreshKey={refreshKey}
             onPageChange={setPage}
-          /> */}
+          />
         </div>
       </motion.main>
     </div>
