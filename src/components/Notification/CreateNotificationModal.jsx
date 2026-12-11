@@ -1406,6 +1406,76 @@ const DESTINATION_OPTIONS = [
   { label: "Bhakti Feed", value: "/bhakti" },
   { label: "Specific Reel/Video", value: "reel" },
 ];
+// const DESTINATION_OPTIONS = [
+//   {
+//     label: "Today (Home)",
+//     value: "/today",
+//   },
+//   {
+//     label: "Bhakti Feed",
+//     value: "/bhakti",
+//   },
+//   {
+//     label: "Specific Bhakti Reel",
+//     value: "reel",
+//   },
+//   {
+//     label: "Rashifal",
+//     value: "/rashifal",
+//   },
+//   {
+//     label: "Kundali",
+//     value: "/kundali",
+//   },
+//   {
+//     label: "Love Calculator",
+//     value: "/love-calculator",
+//   },
+//   {
+//     label: "Kundali Match / Milan",
+//     value: "/kundali-milan",
+//   },
+//   {
+//     label: "Today's Panchang",
+//     value: "/todays-day",
+//   },
+//   {
+//     label: "Palm Reading",
+//     value: "/palm-reading",
+//   },
+//   {
+//     label: "Ask Agami (Astrologer)",
+//     value: "/astrologer",
+//   },
+//   {
+//     label: "Past Conversations",
+//     value: "/astrologer/past-conversations",
+//   },
+//   {
+//     label: "Saved Answers",
+//     value: "/astrologer/saved-answers",
+//   },
+//   {
+//     label: "Profile",
+//     value: "/profile",
+//   },
+//   {
+//     label: "Subscription",
+//     value: "/profile/subscription",
+//   },
+//   {
+//     label: "Help & Support",
+//     value: "/profile/help-and-support",
+//   },
+//   {
+//     label: "Liked Reels",
+//     value: "/bhakti/liked",
+//   },
+//   {
+//     label: "Saved Reels",
+//     value: "/bhakti/saved",
+//   },
+// ];
 
 // --------------------------------------------------
 // AUDIENCE OPTIONS

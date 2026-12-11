@@ -70,15 +70,15 @@ const findFirstAccessibleRoute = (permissions) => {
   }
 
   if (agami.tutorialVideos) {
-    return ROUTES.TUTORIAL_VIDEOS;
+    return ROUTES.TUTORIAL_VIEDOS;
   }
 
   if (agami.rashifal) {
-    return ROUTES.RASHIFAL;
+    return ROUTES.RAHIFAL;
   }
 
   if (agami.notifications) {
-    return ROUTES.NOTIFICATIONS;
+    return ROUTES.NOTIFICATION;
   }
 
   // if (agami.dataInsights) {
